@@ -7,7 +7,6 @@ struct StorageWiseApp_macOS: App {
             StorageDashboardView()
                 .frame(minWidth: 600, minHeight: 500)
         }
-        .windowStyle(.titleBar)
         .defaultSize(width: 700, height: 600)
     }
 }

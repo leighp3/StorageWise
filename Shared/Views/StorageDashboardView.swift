@@ -2,6 +2,9 @@ import SwiftUI
 #if canImport(UIKit)
 import UIKit
 #endif
+#if canImport(AppKit)
+import AppKit
+#endif
 
 /// Main dashboard showing storage overview with circular gauge and category breakdown
 struct StorageDashboardView: View {
@@ -90,10 +93,10 @@ struct StorageDashboardView: View {
             .onAppear {
                 runHealthCheck()
             }
-            .onChange(of: storageManager.storageInfo?.usedSpace) { _ in
+            .onChange(of: storageManager.storageInfo?.usedSpace) {
                 runHealthCheck()
             }
-            .onChange(of: appAnalyzer.apps.count) { _ in
+            .onChange(of: appAnalyzer.apps.count) {
                 runHealthCheck()
             }
             .onReceive(NotificationCenter.default.publisher(for: .storageWarning)) { notification in
@@ -221,7 +224,7 @@ struct StorageStatBadge: View {
     var body: some View {
         VStack(spacing: 4) {
             Circle().fill(color).frame(width: 8, height: 8)
-            Text(value).font(.system(.callout, design: .rounded, weight: .semibold))
+            Text(value).font(.system(.callout, design: .rounded)).fontWeight(.semibold)
             Text(title).font(.caption2).foregroundStyle(.secondary)
         }
     }

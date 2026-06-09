@@ -33,7 +33,7 @@ struct AppStorageListView: View {
                 }
             }
             .padding(10)
-            .background(RoundedRectangle(cornerRadius: 10).fill(Color.gray.opacity(0.15)))
+            .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.15)))
             .padding(.horizontal)
             
             // Category filter
