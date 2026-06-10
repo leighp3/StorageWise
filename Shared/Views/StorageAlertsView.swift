@@ -29,7 +29,9 @@ struct StorageAlertsView: View {
                 
                 ForEach(visibleAlerts) { alert in
                     AlertCardView(alert: alert, onAction: { onAction(alert.actionType) }, onDismiss: {
-                        withAnimation { dismissedAlertIds.insert(alert.id) }
+                        withAnimation {
+                            _ = dismissedAlertIds.insert(alert.id)
+                        }
                     })
                 }
                 
