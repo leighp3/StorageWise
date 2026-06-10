@@ -93,10 +93,10 @@ struct StorageDashboardView: View {
             .onAppear {
                 runHealthCheck()
             }
-            .onChange(of: storageManager.storageInfo?.usedSpace) {
+            .onChange(of: storageManager.storageInfo?.usedSpace) { _ in
                 runHealthCheck()
             }
-            .onChange(of: appAnalyzer.apps.count) {
+            .onChange(of: appAnalyzer.apps.count) { _ in
                 runHealthCheck()
             }
             .onReceive(NotificationCenter.default.publisher(for: .storageWarning)) { notification in
