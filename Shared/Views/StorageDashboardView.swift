@@ -67,7 +67,13 @@ struct StorageDashboardView: View {
                     case .overview:
                         CategoryBreakdownView(categories: storageManager.categoryBreakdown)
                     case .apps:
+                        #if os(macOS)
+                        // macOS can read real app sizes from /Applications
                         AppStorageListView(apps: appAnalyzer.apps, isLoading: appAnalyzer.isLoading)
+                        #else
+                        // iOS sandbox: show only real own-app data + Settings guidance
+                        ThisAppStorageView(analyzer: appAnalyzer)
+                        #endif
                     case .tips:
                         StorageTipsView()
                     }
@@ -237,9 +243,27 @@ struct CategoryBreakdownView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Storage Breakdown")
-                .font(.headline)
+            HStack {
+                Text("Storage Breakdown")
+                    .font(.headline)
+                #if os(iOS)
+                Spacer()
+                Text("Estimated")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(Color.secondary.opacity(0.15)))
+                #endif
+            }
+            .padding(.horizontal)
+
+            #if os(iOS)
+            Text("Total, used, and free space above are exact. The category split below is an approximation — iOS doesn't expose exact category sizes to apps. See Settings > General > iPhone Storage for precise figures.")
+                .font(.caption2)
+                .foregroundStyle(.secondary)
                 .padding(.horizontal)
+            #endif
             
             // Bar chart
             GeometryReader { geometry in
